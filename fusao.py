@@ -6,11 +6,14 @@ import os
 rarfile.UNRAR_TOOL = "UnRAR.exe"
 
 pasta = Path("Quadrinhos")
+
 quadrinhos = []
 
 imagens = []
 
 imagens_extraidas = []
+
+imagens_validas = []
 
 
 #percorrer todos os arquivos na pasta
