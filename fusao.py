@@ -18,6 +18,7 @@ for arquivo in pasta.iterdir():
 
 
 imagens_extraidas = []
+#oi
 
 
 
