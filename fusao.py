@@ -1,4 +1,5 @@
 from pathlib import Path
+import zipfile
 import rarfile
 import os
 
@@ -6,6 +7,7 @@ rarfile.UNRAR_TOOL = "UnRAR.exe"
 
 pasta = Path("Quadrinhos")
 quadrinhos = []
+
 
 #percorrer todos os arquivos na pasta
 for arquivo in pasta.iterdir():
@@ -18,7 +20,7 @@ for arquivo in pasta.iterdir():
 
 
 imagens_extraidas = []
-#oi
+
 
 
 
