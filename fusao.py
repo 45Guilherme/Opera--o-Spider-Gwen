@@ -43,4 +43,6 @@ for arquivo in quadrinhos:
        with zipfile.ZipFile(arquivo) as gibi:
               ler_imagem(gibi)
               print(imagens_validas)
+
+              print("oi")
      
