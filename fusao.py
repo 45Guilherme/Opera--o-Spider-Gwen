@@ -15,6 +15,8 @@ imagens_extraidas = []
 
 imagens_validas = []
 
+extensões = (".jpg", ".jpeg", ".png")
+
 
 #percorrer todos os arquivos na pasta
 for arquivo in pasta.iterdir():
@@ -46,6 +48,13 @@ for arquivo in quadrinhos:
             imagens.extend(gibi.namelist())
 
 print(imagens)
+
+
+for arquivo in imagens:
+    if arquivo.lower().endswith(extensões):
+        imagens_validas.append(arquivo)
+
+print(imagens_validas)
      
 with rarfile.RarFile("Homem-aranha Noir -2008.cbr") as gibi:
     imagens = gibi.namelist()
