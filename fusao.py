@@ -32,7 +32,7 @@ class Pagina:
       dados: bytes
       origem: str
 
-def ler_imagem(gibi):
+def ler_imagem(gibi, arquivo):
     for imagem in gibi.namelist():
         if imagem.lower().endswith(extensões):
            imagens_validas.append(imagem)
@@ -42,12 +42,12 @@ for arquivo in quadrinhos:
     if arquivo.suffix.lower() == ".cbr":
        print("arquivo encontrado")
        with rarfile.RarFile(arquivo) as gibi:
-           ler_imagem(gibi)
+           ler_imagem(gibi, arquivo)
            print(imagens_validas)
     elif arquivo.suffix.lower() == ".cbz":
        print("arquivo encontrado")
        with zipfile.ZipFile(arquivo) as gibi:
-              ler_imagem(gibi)
+              ler_imagem(gibi, arquivo)
               print(imagens_validas)
 
      
