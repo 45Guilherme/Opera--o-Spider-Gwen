@@ -46,7 +46,7 @@ for arquivo in quadrinhos:
     if arquivo.suffix.lower() == ".cbr":
        print("arquivo encontrado")
        with rarfile.RarFile(arquivo) as gibi:
-           ler_imagem(gibi, arquivo)
+           paginas_lidas.extend(ler_imagem(gibi, arquivo))
            print(imagens_validas)
     elif arquivo.suffix.lower() == ".cbz":
        print("arquivo encontrado")
