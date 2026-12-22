@@ -10,10 +10,6 @@ pasta = Path("Quadrinhos")
 
 quadrinhos = []
 
-imagens_validas = []
-
-dados_imagens = []
-
 paginas_lidas = []
 
 extensões = (".jpg", ".jpeg", ".png")
@@ -47,11 +43,11 @@ for arquivo in quadrinhos:
        print("arquivo encontrado")
        with rarfile.RarFile(arquivo) as gibi:
            paginas_lidas.extend(ler_imagem(gibi, arquivo))
-           print(imagens_validas)
+           print(paginas_lidas)
     elif arquivo.suffix.lower() == ".cbz":
        print("arquivo encontrado")
        with zipfile.ZipFile(arquivo) as gibi:
               ler_imagem(gibi, arquivo)
-              print(imagens_validas)
+              print(paginas_lidas)
 
      
