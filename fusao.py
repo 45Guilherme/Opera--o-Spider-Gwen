@@ -14,6 +14,8 @@ imagens_validas = []
 
 dados_imagens = []
 
+paginas_lidas = []
+
 extensões = (".jpg", ".jpeg", ".png")
 
 
@@ -33,10 +35,12 @@ class Pagina:
       origem: str
 
 def ler_imagem(gibi, arquivo):
+    paginas_intermediarias = []
     for imagem in gibi.namelist():
         if imagem.lower().endswith(extensões):
-           imagens_validas.append(imagem)
-           dados_imagens.append(gibi.read(imagem))
+           pagina = Pagina(nome=imagem, dados=gibi.read(imagem), origem=arquivo)
+           paginas_intermediarias.append(pagina)
+    return paginas_intermediarias
 
 for arquivo in quadrinhos:
     if arquivo.suffix.lower() == ".cbr":
