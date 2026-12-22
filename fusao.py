@@ -43,11 +43,11 @@ for arquivo in quadrinhos:
        print("arquivo encontrado")
        with rarfile.RarFile(arquivo) as gibi:
            paginas_lidas.extend(ler_imagem(gibi, arquivo))
-           print(paginas_lidas)
+           print(len(paginas_lidas))
     elif arquivo.suffix.lower() == ".cbz":
        print("arquivo encontrado")
        with zipfile.ZipFile(arquivo) as gibi:
-              ler_imagem(gibi, arquivo)
-              print(paginas_lidas)
+              paginas_lidas.extend(ler_imagem(gibi, arquivo))
+              print(len(paginas_lidas))
 
      
