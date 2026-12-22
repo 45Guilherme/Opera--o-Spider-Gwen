@@ -28,7 +28,7 @@ for arquivo in pasta.iterdir():
 class Pagina:
       nome: str
       dados: bytes
-      origem: str
+      origem: Path
 
 def ler_imagem(gibi, arquivo):
     paginas_intermediarias = []
