@@ -1,4 +1,5 @@
 from pathlib import Path
+from dataclasses import dataclass
 import zipfile
 import rarfile
 import os
@@ -8,7 +9,6 @@ rarfile.UNRAR_TOOL = "UnRAR.exe"
 pasta = Path("Quadrinhos")
 
 quadrinhos = []
-
 
 imagens_validas = []
 
@@ -44,5 +44,4 @@ for arquivo in quadrinhos:
               ler_imagem(gibi)
               print(imagens_validas)
 
-              print("oi")
      
