@@ -26,6 +26,12 @@ for arquivo in pasta.iterdir():
     else:
         print(f"Arquivo {arquivo} não é um quadrinho válido ou não encontrado.")
 
+@dataclass
+class Pagina:
+      nome: str
+      dados: bytes
+      origem: str
+
 def ler_imagem(gibi):
     for imagem in gibi.namelist():
         if imagem.lower().endswith(extensões):
