@@ -89,6 +89,8 @@ for arquivo in quadrinhos:
            # extend() adiciona individualmente cada página retornada
            # à lista geral paginas_lidas
            paginas_lidas.extend(ler_imagem(gibi, arquivo))
+           resultado = verificar_paginas()
+           print(f"Quantidade de páginas com problemas: {len(resultado)}")
            # Exibe a quantidade total de páginas armazenadas até agora
            print(len(paginas_lidas))
     # Caso não seja CBR, verifica se a extensão do arquivo é CBZ
@@ -101,25 +103,11 @@ for arquivo in quadrinhos:
               # Chama a mesma função ler_imagem para ler as páginas do CBZ
               # extend() adiciona as páginas encontradas à lista geral
               paginas_lidas.extend(ler_imagem(gibi, arquivo))
+              resultado = verificar_paginas()
+              print(f"Quantidade de páginas com problemas: {len(resultado)}")
               # Exibe a quantidade total de páginas armazenadas até agora
               print(len(paginas_lidas))
 
-# Inicia a verificação para descobrir se alguma página foi lida sem dados
-# False significa que, inicialmente, nenhum erro foi identificado
-tem_erro = False
 
-# Percorre todos os objetos Pagina armazenados na lista paginas_lidas
-for pagina in paginas_lidas:
-    # Verifica se o atributo dados possui algum conteúdo
-    # Se houver dados, significa que a imagem foi lida e possui conteúdo
-    if pagina.dados:
-         # Exibe o nome da página e o quadrinho de onde ela foi lida
-         print(f"Pagina {pagina.nome} lida com sucesso da {pagina.origem}")
-    # Caso dados esteja vazio, executa este bloco
-    else:
-       # Altera a variável para indicar que pelo menos uma página apresentou erro
-       tem_erro = True
-       # Exibe uma mensagem informando qual página apresentou problema
-       print(f"Nenhuma pagina encontrada na {pagina.nome} e {pagina.origem}")
 
 
