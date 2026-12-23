@@ -51,9 +51,16 @@ for arquivo in quadrinhos:
               print(len(paginas_lidas))
 
 #verificação se estão armazenadas tudo corretamente
-for pagina in paginas_lidas:
+tem_erro = False
+for pagina in paginas_lidas: 
     if pagina.dados:
-       print("ok")
+         print(f"Pagina {pagina.nome} lida com sucesso da {pagina.origem}")
     else:
-       print("None")
+       tem_erro = True
+       print(f"Nenhuma pagina encontrada na {pagina.nome} e {pagina.origem}")
+
+if tem_erro:
+   print("Com erro")   
+else:
+   print("Sem erro")
      
