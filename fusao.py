@@ -68,6 +68,14 @@ def ler_imagem(gibi, arquivo):
     # Devolve a lista de páginas encontradas para quem chamou a função
     return paginas_intermediarias
 
+
+def verificar_paginas():
+    paginas_erradas = []
+    for pagina in paginas_lidas:
+        if not pagina.dados:
+           paginas_erradas.append(pagina)
+    return paginas_erradas
+
 # Percorre todos os caminhos de quadrinhos armazenados na lista quadrinhos
 for arquivo in quadrinhos:
     # Verifica se a extensão do arquivo é CBR
@@ -114,11 +122,4 @@ for pagina in paginas_lidas:
        # Exibe uma mensagem informando qual página apresentou problema
        print(f"Nenhuma pagina encontrada na {pagina.nome} e {pagina.origem}")
 
-# Verifica o resultado geral da leitura das páginas
-if tem_erro:
-   # Se tem_erro for True, informa que houve pelo menos uma página sem dados
-   print("Com erro")
-# Caso contrário, significa que nenhuma página vazia foi identificada
-else:
-   # Informa que a verificação não encontrou páginas sem dados
-   print("Sem erro")
+
