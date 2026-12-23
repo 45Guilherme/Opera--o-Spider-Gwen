@@ -50,4 +50,10 @@ for arquivo in quadrinhos:
               paginas_lidas.extend(ler_imagem(gibi, arquivo))
               print(len(paginas_lidas))
 
+#verificação se estão armazenadas tudo corretamente
+for pagina in paginas_lidas:
+    if pagina.dados:
+       print("ok")
+    else:
+       print("None")
      
