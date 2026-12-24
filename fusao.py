@@ -21,6 +21,9 @@ quadrinhos = []
 # Cria uma lista vazia para armazenar os objetos das páginas que forem lidas
 paginas_lidas = []
 
+paginas_erradas = []
+
+
 # Define as extensões de imagem que serão consideradas páginas válidas
 extensões = (".jpg", ".jpeg", ".png")
 
@@ -69,9 +72,8 @@ def ler_imagem(gibi, arquivo):
     return paginas_intermediarias
 
 
-def verificar_paginas():
-    paginas_erradas = []
-    for pagina in paginas_lidas:
+def verificar_paginas(paginas_erradas, paginas_intermediarias):
+    for pagina in paginas_intermediarias:
         if not pagina.dados:
            paginas_erradas.append(pagina)
     return paginas_erradas
@@ -85,14 +87,16 @@ for arquivo in quadrinhos:
        # Abre o arquivo CBR usando rarfile
        # O bloco with garante o fechamento do arquivo após seu uso
        with rarfile.RarFile(arquivo) as gibi:
+            
            # Chama a função ler_imagem para ler as páginas do CBR
            # extend() adiciona individualmente cada página retornada
            # à lista geral paginas_lidas
-           paginas_lidas.extend(ler_imagem(gibi, arquivo))
-           resultado = verificar_paginas()
-           print(f"Quantidade de páginas com problemas: {len(resultado)}")
+            guardar_imagem = ler_imagem(gibi, arquivo)
+            paginas_lidas.extend(guardar_imagem)
+            resultado = verificar_paginas(paginas_erradas, guardar_imagem)
+            print(f"Quantidade de páginas com problemas: {len(resultado)}")
            # Exibe a quantidade total de páginas armazenadas até agora
-           print(len(paginas_lidas))
+            print(len(paginas_lidas))
     # Caso não seja CBR, verifica se a extensão do arquivo é CBZ
     elif arquivo.suffix.lower() == ".cbz":
        # Exibe uma mensagem informando que um arquivo foi encontrado
@@ -101,13 +105,13 @@ for arquivo in quadrinhos:
        # O bloco with garante o fechamento do arquivo após seu uso
        with zipfile.ZipFile(arquivo) as gibi:
               # Chama a mesma função ler_imagem para ler as páginas do CBZ
-              # extend() adiciona as páginas encontradas à lista geral
-              paginas_lidas.extend(ler_imagem(gibi, arquivo))
-              resultado = verificar_paginas()
-              print(f"Quantidade de páginas com problemas: {len(resultado)}")
+              # extend() adiciona as páginas encontradas à lista geral              
+            guardar_imagem = ler_imagem(gibi, arquivo)
+            paginas_lidas.extend(guardar_imagem)
+            resultado = verificar_paginas(paginas_erradas, guardar_imagem)
+            print(f"Quantidade de páginas com problemas: {len(resultado)}")
               # Exibe a quantidade total de páginas armazenadas até agora
-              print(len(paginas_lidas))
-
+            print(len(paginas_lidas))
 
 
 
